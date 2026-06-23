@@ -49,6 +49,7 @@
         item.style.left = "auto";
         item.style.top = "auto";
         item.style.width = "100%";
+        item.classList.add("layout-ready");
       });
       return;
     }
@@ -58,7 +59,7 @@
       return;
     }
 
-    const gap = 20;
+    const gap = 6;
     const columns = getColumnCount();
     const columnHeights = new Array(columns).fill(0);
 
@@ -71,11 +72,12 @@
       );
 
       item.style.position = "absolute";
-      item.style.left = `${shortestColumnIndex * (100 / columns)}%`;
+      item.style.left = `calc(${shortestColumnIndex * (100 / columns)}% + ${shortestColumnIndex > 0 ? (gap * shortestColumnIndex) / columns : 0}px)`;
       item.style.top = `${columnHeights[shortestColumnIndex]}px`;
       item.style.width = `calc(${100 / columns}% - ${(gap * (columns - 1)) / columns}px)`;
 
       columnHeights[shortestColumnIndex] += itemHeight + gap;
+      item.classList.add("layout-ready");
     });
 
     const maxHeight = Math.max(...columnHeights);
@@ -158,7 +160,7 @@
               const response = await fetch(pixabayUrl);
               const pixabayData = await response.json();
 
-              if (pixabayData.hits && pixabayData.hits.length > 0) {
+               if (pixabayData.hits && pixabayData.hits.length > 0) {
                 const hit = pixabayData.hits[0];
                 item.tag = hit.tags || item.tag || "ไม่ระบุชื่อสินค้า";
                 item.type = mediaType;
@@ -172,6 +174,8 @@
                   item.views = hit.views;
                   item.downloads = hit.downloads;
                   item.likes = hit.likes;
+                  item.width = hit.videos.tiny.width || 640;
+                  item.height = hit.videos.tiny.height || 360;
                 } else {
 
                   item.previewUrl = hit.previewURL;
@@ -180,6 +184,8 @@
                   item.views = hit.views;
                   item.downloads = hit.downloads;
                   item.likes = hit.likes;
+                  item.width = hit.imageWidth || 640;
+                  item.height = hit.imageHeight || 480;
                 }
 
               } else {
@@ -194,6 +200,8 @@
                 item.type = mediaType;
                 item.tag = item.tag || "ข้อมูลไม่พร้อมใช้งาน";
                 item.pixabayId = pixabayId;
+                item.width = 400;
+                item.height = 300;
               }
             } catch (mediaApiError) {
               console.warn(
@@ -208,6 +216,8 @@
               item.type = mediaType;
               item.tag = item.tag || "เกิดข้อผิดพลาด";
               item.pixabayId = pixabayId;
+              item.width = 400;
+              item.height = 300;
             }
             return item;
           })
@@ -257,9 +267,9 @@
   }
 </script>
 
-<div class="min-h-screen bg-white">
+<div class="min-h-screen bg-[#f8f8f7]">
   <div class="bg-white border-b border-gray-100 py-6">
-    <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-[1600px] mx-auto px-8">
       <h1 class="text-2xl font-light text-gray-800 mb-2 mt-4">สื่อของฉัน</h1>
       <p class="text-gray-500 text-sm">รูปภาพและวิดีโอที่ซื้อแล้วทั้งหมด</p>
 
@@ -267,7 +277,7 @@
     </div>
   </div>
 
-  <div class="max-w-6xl mx-auto px-4 py-8">
+  <div class="max-w-[1600px] mx-auto px-8 py-8">
     {#if loading}
       <div class="flex justify-center items-center py-20">
         <Loading />
@@ -337,22 +347,48 @@
     position: relative;
   }
 
-  .masonry-item {
+  :global(.masonry-item) {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+    transition: opacity 0.4s ease;
+  }
+
+  @media (min-width: 640px) {
+    :global(.masonry-item) {
+      width: calc(50% - 3px);
+    }
+  }
+  @media (min-width: 768px) {
+    :global(.masonry-item) {
+      width: calc(33.333% - 4px);
+    }
+  }
+  @media (min-width: 1280px) {
+    :global(.masonry-item) {
+      width: calc(25% - 4.5px);
+    }
+  }
+
+  :global(.masonry-item.layout-ready) {
+    opacity: 1;
+    pointer-events: auto;
     transition:
+      opacity 0.4s ease,
       top 0.3s ease,
       left 0.3s ease,
       width 0.3s ease;
   }
 
-  
   @media (max-width: 640px) {
     .masonry-container {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 6px;
       height: auto !important;
     }
-    .masonry-item {
+    :global(.masonry-item) {
       width: 100% !important;
       position: relative !important;
       left: auto !important;

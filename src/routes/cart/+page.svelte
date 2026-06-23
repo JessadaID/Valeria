@@ -173,73 +173,75 @@
             <div class="divide-y divide-gray-200">
               {#each itemcart as item (item.id)}
                 <div class="p-6 hover:bg-gray-50 transition-colors">
-                  <div class="flex items-start space-x-4">
-                    <div class="flex-shrink-0">
-                      {#if item.type == "film"}
-                        <img
-                          on:click={() => viewDetails(item.id, "video")}
-                          src={item.videos.tiny.thumbnail}
-                          alt={item.tags || "Product Image"}
-                          class="w-24 h-24 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
-                        />
-                      {:else}
-                        <img
-                          on:click={() => viewDetails(item.id)}
-                          src={item.previewURL}
-                          alt={item.tags || "Product Image"}
-                          class="w-24 h-24 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
-                        />
-                      {/if}
-                    </div>
-
-                    <div class="flex-grow min-w-0">
-                      <h3 class="text-lg font-medium text-gray-900 mb-1">
-                        Image ID: {item.id}
-                      </h3>
-
-                      <div class="space-y-1 text-sm text-gray-500">
-                        <p>
-                          ประเภท: <span class="font-medium">{item.type}</span>
-                        </p>
-                        <p>
-                          ลิขสิทธิ์:
-                          <span
-                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700"
-                          >
-                            ใช้งานเชิงพาณิชย์ได้
-                          </span>
-                        </p>
-                        <p>
-                          AI Training:
-                          <span
-                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium {!item.noAiTraining
-                              ? 'bg-green-100 text-green-700'
-                              : 'bg-red-100 text-red-700'}"
-                          >
-                            {!item.noAiTraining ? "เปิดใช้งาน" : "ปิดใช้งาน"}
-                          </span>
-                        </p>
-                        {#if item.imageSize}
-                          <p>
-                            ขนาด: {item.imageHeight} x {item.imageWidth} | {formatFileSize(
-                              item.imageSize,
-                            )}
-                          </p>
+                  <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
+                    <div class="flex items-start space-x-4 w-full sm:w-auto flex-grow min-w-0">
+                      <div class="flex-shrink-0 w-20 h-20 sm:w-24 sm:h-24">
+                        {#if item.type == "film"}
+                          <img
+                            on:click={() => viewDetails(item.id, "video")}
+                            src={item.videos.tiny.thumbnail}
+                            alt={item.tags || "Product Image"}
+                            class="w-full h-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
+                          />
+                        {:else}
+                          <img
+                            on:click={() => viewDetails(item.id)}
+                            src={item.previewURL}
+                            alt={item.tags || "Product Image"}
+                            class="w-full h-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
+                          />
                         {/if}
+                      </div>
+
+                      <div class="flex-grow min-w-0">
+                        <h3 class="text-base sm:text-lg font-medium text-gray-900 mb-1 truncate">
+                          Image ID: {item.id}
+                        </h3>
+
+                        <div class="space-y-1 text-xs sm:text-sm text-gray-500">
+                          <p>
+                            ประเภท: <span class="font-medium">{item.type}</span>
+                          </p>
+                          <p>
+                            ลิขสิทธิ์:
+                            <span
+                              class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium bg-blue-100 text-blue-700"
+                            >
+                              ใช้งานเชิงพาณิชย์ได้
+                            </span>
+                          </p>
+                          <p>
+                            AI Training:
+                            <span
+                              class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium {!item.noAiTraining
+                                ? 'bg-green-100 text-green-700'
+                                : 'bg-red-100 text-red-700'}"
+                            >
+                              {!item.noAiTraining ? "เปิดใช้งาน" : "ปิดใช้งาน"}
+                            </span>
+                          </p>
+                          {#if item.imageSize}
+                            <p class="text-[11px] sm:text-xs">
+                              ขนาด: {item.imageHeight} x {item.imageWidth} | {formatFileSize(
+                                item.imageSize,
+                              )}
+                            </p>
+                          {/if}
+                        </div>
                       </div>
                     </div>
 
-                    <div class="flex flex-col items-end space-y-2">
-                      <div class="text-right">
-                        <p class="text-lg font-semibold text-gray-900">
+                    <div class="flex sm:flex-col justify-between items-center sm:items-end w-full sm:w-auto border-t sm:border-t-0 pt-4 sm:pt-0 mt-2 sm:mt-0 gap-4">
+                      <div class="text-left sm:text-right">
+                        <p class="text-base sm:text-lg font-semibold text-gray-900">
                           ฿{(item.price || 29).toLocaleString()}
                         </p>
-                        <p class="text-sm text-gray-500">ไฟล์ดิจิทัล</p>
+                        <p class="text-xs text-gray-500">ไฟล์ดิจิทัล</p>
                       </div>
 
                       <button
                         on:click={() => removeItem(item.id)}
-                        class="inline-flex items-center px-3 py-1.5 border border-red-300 text-sm font-medium rounded-md text-red-700 bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
+                        class="inline-flex items-center px-3 py-1.5 border border-red-300 text-xs sm:text-sm font-medium rounded-md text-red-750 bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors cursor-pointer"
                       >
                         <svg
                           class="w-4 h-4 mr-1"

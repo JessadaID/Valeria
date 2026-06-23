@@ -3,6 +3,7 @@
   import { supabase } from "$lib/supabaseClient";
   import { StoreUser } from "$lib/stores/userStore";
   import { errorAlert, successAlert } from "$lib/alertUtils";
+  import { translateAuthError } from "$lib/authTranslation";
 
   let email = "";
   let password = "";
@@ -20,14 +21,15 @@
       user = data;
 
       if (error) {
-        errorAlert(`เกิดข้อผิดพลาด: ${error.message}`);
+        errorAlert(translateAuthError(error.message));
       } else {
         successAlert("เข้าสู่ระบบสำเร็จ!");
         StoreUser.setUser(user);
         goto("/");
       }
-    } catch (error) {
-      errorAlert(`เกิดข้อผิดพลาด: ${error.message}`);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      errorAlert(translateAuthError(msg));
     } finally {
       loading = false;
     }
@@ -47,9 +49,9 @@
       <input type="hidden" name="remember" value="true" />
       <div class="rounded-md shadow-sm -space-y-px">
         <div>
-          <label for="email-address" class="sr-only">อีเมล</label>
+          <label for="email" class="sr-only">อีเมล</label>
           <input
-            id="email-address"
+            id="email"
             name="email"
             type="email"
             bind:value={email}

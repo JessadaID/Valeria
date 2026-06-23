@@ -150,15 +150,15 @@
         switch (status?.toLowerCase()) {
             case "paid":
             case "ชำระเงินแล้ว":
-                return "bg-emerald-100 text-emerald-700 border-emerald-200";
+                return "bg-emerald-50 text-emerald-700 border-emerald-200/60";
             case "cancelled":
             case "ยกเลิก":
-                return "bg-red-100 text-red-700 border-red-200";
+                return "bg-rose-50 text-rose-700 border-rose-200/60";
             case "awaiting_payment":
             case "รอชำระเงิน":
-                return "bg-blue-100 text-blue-700 border-blue-200";
+                return "bg-amber-50 text-amber-700 border-amber-200/60";
             default:
-                return "bg-gray-100 text-gray-700 border-gray-200";
+                return "bg-slate-50 text-slate-700 border-slate-200/60";
         }
     }
 
@@ -174,153 +174,203 @@
                 return status || "ไม่ระบุสถานะ";
         }
     }
+
+    function shortId(id) {
+        if (!id) return "";
+        return id.split("-")[0].toUpperCase();
+    }
 </script>
 
-<div class="min-h-screen bg-gray-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="min-h-screen bg-[#f8f8f7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Title Section with elegant border and breadcrumbs -->
         <div
-            class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8"
+            class="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-8 border-b border-[#e4e4e4]"
         >
+            <div>
+                <h1
+                    class="text-2xl font-semibold text-slate-900 tracking-wide font-sans"
+                >
+                    ประวัติการสั่งซื้อ
+                </h1>
+                <p
+                    class="text-xs text-slate-500 mt-1 uppercase tracking-widest font-sans"
+                >
+                    Order History & Details
+                </p>
+            </div>
             <div
-                class="flex flex-col sm:flex-row sm:items-center sm:justify-between"
+                class="flex items-center gap-2 mt-4 md:mt-0 text-xs text-slate-500 font-sans"
             >
-                <div>
-                    <h1 class="text-3xl font-bold text-gray-900 mb-2">
-                        ประวัติการสั่งซื้อ
-                    </h1>
-                    <p class="text-gray-600">
-                        จัดการและติดตามคำสั่งซื้อทั้งหมดของคุณ
-                    </p>
-                </div>
+                <a href="/" class="hover:text-violet-600 transition-colors"
+                    >หน้าแรก</a
+                >
+                <span>/</span>
+                <a
+                    href="/profile"
+                    class="hover:text-violet-600 transition-colors">โปรไฟล์</a
+                >
+                <span>/</span>
+                <span class="text-slate-800 font-medium"
+                    >ประวัติการสั่งซื้อ</span
+                >
             </div>
         </div>
 
         {#if loading}
             <div
-                class="bg-white rounded-2xl shadow-sm border border-gray-200 p-12"
+                class="bg-white rounded-2xl border border-[#e4e4e4] p-12 text-center"
             >
                 <Loading />
-                <div class="text-center text-gray-500 mt-4">
+                <p
+                    class="text-xs text-slate-400 uppercase tracking-widest mt-4"
+                >
                     กำลังโหลดประวัติการสั่งซื้อ...
-                </div>
+                </p>
             </div>
         {:else if error}
-            <div
-                class="bg-white rounded-2xl shadow-sm border border-red-200 p-8"
-            >
+            <div class="bg-white rounded-2xl border border-red-200 p-8">
                 <div class="flex items-start gap-4">
                     <div
-                        class="flex-shrink-0 w-12 h-12 bg-red-100 rounded-full flex items-center justify-center"
+                        class="flex-shrink-0 w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center"
                     >
                         <svg
-                            class="w-6 h-6 text-red-600"
-                            fill="currentColor"
+                            class="w-6 h-6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
                             viewBox="0 0 24 24"
                         >
                             <path
-                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
                             />
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-lg font-semibold text-red-800">
+                        <h3
+                            class="text-sm font-semibold text-slate-800 tracking-wide"
+                        >
                             เกิดข้อผิดพลาด
                         </h3>
-                        <p class="text-red-600 mt-1">{error}</p>
+                        <p class="text-xs text-red-500 mt-1">{error}</p>
                     </div>
                 </div>
             </div>
         {:else if !currentUser?.id}
             <div
-                class="bg-white 0 rounded-2xl shadow-sm border border-gray-200 p-16"
+                class="bg-white rounded-2xl border border-[#e4e4e4] p-16 text-center shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
             >
-                <div class="text-center">
-                    <div
-                        class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                <div
+                    class="w-16 h-16 bg-slate-50 text-slate-400 border border-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                >
+                    <svg
+                        class="w-8 h-8"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
                     >
-                        <svg
-                            class="w-10 h-10 text-gray-400"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H5C3.89 1 3 1.89 3 3V21C3 22.11 3.89 23 5 23H19C20.11 23 21 22.11 21 21V9M19 9H14V4H5V21H19V9Z"
-                            />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-3">
-                        กรุณาเข้าสู่ระบบ
-                    </h3>
-                    <p class="text-gray-600">เพื่อดูประวัติการสั่งซื้อของคุณ</p>
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                        />
+                    </svg>
                 </div>
+                <h3
+                    class="text-lg font-semibold text-slate-800 mb-2 tracking-wide"
+                >
+                    กรุณาเข้าสู่ระบบ
+                </h3>
+                <p class="text-xs text-slate-500 mb-6">
+                    เพื่อดูประวัติการสั่งซื้อของคุณ
+                </p>
+                <a
+                    href="/login"
+                    class="inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold tracking-wider uppercase rounded-lg text-white bg-violet-600 hover:bg-violet-700 transition-colors shadow-sm cursor-pointer"
+                >
+                    เข้าสู่ระบบ
+                </a>
             </div>
         {:else if orders.length === 0}
             <div
-                class="bg-white rounded-2xl shadow-sm border border-gray-200 p-16"
+                class="bg-white rounded-2xl border border-[#e4e4e4] p-16 text-center shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
             >
-                <div class="text-center">
-                    <div
-                        class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                <div
+                    class="w-16 h-16 bg-slate-50 text-slate-400 border border-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                >
+                    <svg
+                        class="w-8 h-8"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
                     >
-                        <svg
-                            class="w-10 h-10 text-gray-400"
-                            fill="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1zM10 6a2 2 0 0 1 4 0v1h-4V6zm8 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h4v1a1 1 0 0 0 2 0V9h2v10z"
-                            />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-3">
-                        ไม่พบประวัติการสั่งซื้อ
-                    </h3>
-                    <p class="text-gray-600">
-                        เมื่อคุณทำการสั่งซื้อแล้ว รายการจะแสดงที่นี่
-                    </p>
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+                        />
+                    </svg>
                 </div>
+                <h3
+                    class="text-lg font-semibold text-slate-800 mb-2 tracking-wide"
+                >
+                    ไม่พบประวัติการสั่งซื้อ
+                </h3>
+                <p class="text-xs text-slate-500 mb-6">
+                    เมื่อคุณทำการสั่งซื้อแล้ว รายการจะแสดงที่นี่
+                </p>
+                <a
+                    href="/"
+                    class="inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold tracking-wider uppercase rounded-lg text-white bg-violet-600 hover:bg-violet-700 transition-colors shadow-sm cursor-pointer"
+                >
+                    เริ่มช็อปปิ้ง
+                </a>
             </div>
         {:else}
             <div class="space-y-6">
                 {#each orders as order (order.id)}
                     <div
-                        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-200"
+                        class="bg-white rounded-2xl border border-[#e4e4e4] overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300"
                     >
-                        <div
-                            class="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border-b border-gray-200"
-                        >
+                        <div class="p-6 bg-[#fcfcfb] border-b border-[#e4e4e4]">
                             <div
                                 class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
                             >
                                 <div class="flex items-center gap-4">
                                     <div
-                                        class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center"
+                                        class="w-10 h-10 bg-violet-50 text-violet-600 rounded-xl flex items-center justify-center border border-violet-100"
                                     >
                                         <svg
-                                            class="w-6 h-6 text-blue-600"
-                                            fill="currentColor"
+                                            class="w-5 h-5"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
                                             viewBox="0 0 24 24"
                                         >
                                             <path
-                                                d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1zM10 6a2 2 0 0 1 4 0v1h-4V6zm8 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h4v1a1 1 0 0 0 2 0V9h2v10z"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                                             />
                                         </svg>
                                     </div>
                                     <div>
                                         <h3
-                                            class="text-lg font-semibold text-gray-900"
+                                            class="text-base font-semibold text-slate-800 tracking-wide"
                                         >
-                                            คำสั่งซื้อ #{order.id}
-                                        </h3>
-                                        <p class="text-sm text-gray-600">
+                                            คำสั่งซื้อเมื่อ {" "}
                                             {formatDate(order.created_at)}
-                                        </p>
+                                        </h3>
                                     </div>
                                 </div>
 
                                 <div class="flex items-center gap-4">
                                     <span
-                                        class="inline-flex items-center px-3 py-1.5 rounded-xl text-sm font-medium border {getStatusClasses(
+                                        class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-semibold uppercase tracking-wider border {getStatusClasses(
                                             order.status,
                                         )}"
                                     >
@@ -328,155 +378,99 @@
                                     </span>
                                     <div class="text-right">
                                         <div
-                                            class="text-2xl font-bold text-gray-900"
+                                            class="text-xl font-bold text-slate-850 tracking-wide"
                                         >
                                             {formatPrice(
                                                 order.total_amount || 0,
                                             )}
                                         </div>
-                                        <div class="text-sm text-gray-500">
-                                            {order.order_items?.length || 0} รายการ
+                                        <div
+                                            class="text-[11px] text-slate-400 font-medium mt-0.5"
+                                        >
+                                            ทั้งหมด {order.order_items
+                                                ?.length || 0} รายการ
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="flex items-center mt-2">
+                                <button
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-violet-600 hover:text-violet-800 hover:bg-violet-50/50 rounded-lg transition-colors duration-200 cursor-pointer"
+                                    on:click={() =>
+                                        toggleOrderExpansion(order.id)}
+                                >
+                                    {expandedOrders.has(order.id)
+                                        ? "ซ่อนรายละเอียด"
+                                        : "ดูรายละเอียด"}
+                                    <svg
+                                        class="w-3.5 h-3.5 transform transition-transform duration-200 {expandedOrders.has(
+                                            order.id,
+                                        )
+                                            ? 'rotate-180'
+                                            : ''}"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                                        />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
 
-                        <div class="p-6">
+                        <div class="p-2">
                             {#if order.order_items && order.order_items.length > 0}
-                                <div class="flex items-center gap-4 mb-4">
-                                    <div class="flex -space-x-2">
-                                        {#each order.order_items.slice(0, 3) as item}
-                                            <img
-                                                src={item.thumbnailUrl}
-                                                alt={item.tag || "Product"}
-                                                class="w-12 h-12 rounded-lg object-cover border-2 border-white shadow-sm"
-                                                loading="lazy"
-                                            />
-                                        {/each}
-                                        {#if order.order_items.length > 3}
-                                            <div
-                                                class="w-12 h-12 rounded-lg bg-gray-100 border-2 border-white flex items-center justify-center"
-                                            >
-                                                <span
-                                                    class="text-xs font-medium text-gray-600"
-                                                >
-                                                    +{order.order_items.length -
-                                                        3}
-                                                </span>
-                                            </div>
-                                        {/if}
-                                    </div>
-
-                                    <button
-                                        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors duration-200"
-                                        on:click={() =>
-                                            toggleOrderExpansion(order.id)}
-                                    >
-                                        {expandedOrders.has(order.id)
-                                            ? "ซ่อนรายละเอียด"
-                                            : "ดูรายละเอียด"}
-                                        <svg
-                                            class="w-4 h-4 transform transition-transform duration-200 {expandedOrders.has(
-                                                order.id,
-                                            )
-                                                ? 'rotate-180'
-                                                : ''}"
-                                            fill="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path d="M7 10l5 5 5-5z" />
-                                        </svg>
-                                    </button>
-                                </div>
-
                                 {#if expandedOrders.has(order.id)}
-                                    <div
-                                        class="bg-gray-50 rounded-xl p-4 space-y-4"
-                                    >
+                                    <div class="p-4 space-y-2">
+                                        <span
+                                            class="text-[10px] text-slate-400 font-mono block tracking-wider uppercase mb-1"
+                                        >
+                                            รหัสคำสั่งซื้อแบบเต็ม: {order.id}
+                                        </span>
+
                                         {#each order.order_items as item}
                                             <div
-                                                class="bg-white rounded-lg p-4 shadow-sm border border-gray-200"
+                                                class="border-b border-[#e4e4e4] last:border-b-0 py-3.5 bg-white transition-colors duration-150"
                                             >
                                                 <div
-                                                    class="flex items-start gap-4"
+                                                    class="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] items-center gap-4 text-xs"
                                                 >
-                                                    <div class="relative group">
+                                                    <!-- Column 1: Image & Title/ID -->
+                                                    <div class="flex items-center gap-4 min-w-0">
                                                         <img
                                                             src={item.thumbnailUrl}
-                                                            alt={item.tag ||
-                                                                "Product"}
-                                                            class="w-20 h-20 rounded-lg object-cover border border-gray-200 cursor-pointer hover:scale-105 transition-transform duration-200"
+                                                            alt={item.tag || "Product"}
+                                                            class="w-16 h-16 rounded-lg object-cover border border-[#e4e4e4] cursor-pointer transition-transform duration-200 group-hover:scale-102 flex-shrink-0"
                                                             loading="lazy"
                                                         />
-                                                        <div
-                                                            class="absolute inset-0 bg-opacity-0 group-hover:bg-opacity-20 rounded-lg transition-all duration-200 flex items-center justify-center"
-                                                        >
-                                                            <svg
-                                                                class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                                                                fill="currentColor"
-                                                                viewBox="0 0 24 24"
-                                                            >
-                                                                <path
-                                                                    d="M12 9a3 3 0 000 6 3 3 0 000-6z"
-                                                                />
-                                                                <path
-                                                                    d="M12 1l9.5 5.5v11L12 23l-9.5-6V6.5L12 1zm0 2.311L4.5 7.653v8.694l7.5 4.342 7.5-4.342V7.653L12 3.311z"
-                                                                />
-                                                            </svg>
+                                                        <div class="min-w-0">
+                                                            <h4 class="font-semibold text-slate-800 capitalize truncate">
+                                                                {item.tag?.split(",")[0]?.trim() || "รายการดาวน์โหลดดิจิทัล"}
+                                                            </h4>
+                                                            <p class="text-[10px] text-slate-400 font-mono mt-0.5">
+                                                                ID: {item.image_id || item.id}
+                                                            </p>
                                                         </div>
                                                     </div>
 
-                                                    <div class="flex-1 min-w-0">
-                                                        <h4
-                                                            class="text-base font-semibold text-gray-900 mb-1"
-                                                        >
-                                                            {item.tag
-                                                                ?.split(",")[0]
-                                                                ?.trim() ||
-                                                                "Untitled Image"}
-                                                        </h4>
-                                                        <div
-                                                            class="flex items-center gap-4 text-sm text-gray-600"
-                                                        >
-                                                            <span
-                                                                >จำนวน: {item.quantity ||
-                                                                    1}</span
-                                                            >
-                                                            <span
-                                                                >ราคา: {formatPrice(
-                                                                    item.price ||
-                                                                        0,
-                                                                )}</span
-                                                            >
-                                                            <span
-                                                                class="font-medium text-gray-900"
-                                                            >
-                                                                รวม: {formatPrice(
-                                                                    (item.quantity ||
-                                                                        1) *
-                                                                        (item.price ||
-                                                                            0),
-                                                                )}
-                                                            </span>
-                                                        </div>
-                                                        {#if item.tag && item.tag.includes(",")}
-                                                            <div class="mt-2">
-                                                                <div
-                                                                    class="flex flex-wrap gap-1"
-                                                                >
-                                                                    {#each item.tag
-                                                                        .split(",")
-                                                                        .slice(1, 4) as tag}
-                                                                        <span
-                                                                            class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-700"
-                                                                        >
-                                                                            {tag.trim()}
-                                                                        </span>
-                                                                    {/each}
-                                                                </div>
-                                                            </div>
-                                                        {/if}
+                                                    <!-- Column 2: Quantity & Unit Price -->
+                                                    <div class="text-left md:text-center text-slate-500 space-y-0.5">
+                                                        <p><span class="font-medium text-slate-700">จำนวน:</span> {item.quantity || 1}</p>
+                                                        <p class="text-[11px] text-slate-400">ราคา: {formatPrice(item.price || 0)}</p>
+                                                    </div>
+
+                                                    <!-- Column 3: Total Price -->
+                                                    <div class="text-left md:text-right flex flex-col md:items-end">
+                                                        <span class="text-[10px] uppercase text-slate-400 font-medium tracking-wider">ราคารวม</span>
+                                                        <span class="font-bold text-slate-800 text-sm mt-0.5">
+                                                            {formatPrice((item.quantity || 1) * (item.price || 0))}
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -485,7 +479,7 @@
                                 {/if}
                             {:else}
                                 <p
-                                    class="text-gray-500 italic text-center py-4"
+                                    class="text-slate-400 italic text-center py-4 text-xs"
                                 >
                                     ไม่มีรายการสินค้า
                                 </p>

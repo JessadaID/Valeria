@@ -1,12 +1,6 @@
-
 <script>
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount, onDestroy } from "svelte";
 
-
-
-  
-
-   
   let currentIndex = 0;
   let intervalId;
   const autoplayDelay = 5000;
@@ -14,14 +8,13 @@
     {
       id: 1,
       imageUrl: "/corusel/20 off.jpg",
-      altText:"20% off",
-      html:`
-      <div class='w-full px-10'>
-        <p class='text-7xl text-white font-bold'>ลดราคารูปภาพสูงสุด </p>
-        <br/>
-        <div class='grid grid-cols-3  '>
-          <p class='grid-cols-1 text-8xl text-amber-500 font-bold text-shadow-sm '>20%</p>
-          <button class='grid-cols-2 w-30 h-12 my-auto bg-emerald-500 hover:bg-emerald-600 text-white content-center font-bold'>เริ่มเลย</button>
+      altText: "20% off",
+      html: `
+      <div class='w-full px-4 sm:px-10 flex flex-col gap-1 sm:gap-3'>
+        <p class='text-2xl sm:text-4xl md:text-5xl lg:text-7xl text-white font-bold leading-tight'>ลดราคารูปภาพสูงสุด </p>
+        <div class='flex items-center gap-4 sm:gap-6'>
+          <p class='text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-amber-500 font-bold text-shadow-sm leading-none'>20%</p>
+          <button class='w-20 h-8 sm:w-30 sm:h-12 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-base rounded shadow transition-colors'>เริ่มเลย</button>
         </div>
       </div>
       `,
@@ -29,28 +22,25 @@
     {
       id: 2,
       imageUrl: "/corusel/leaf.jpg",
-      altText:"20% off",
-      html:`
-      <div class='w-full px-10 text-right'>
-        <p class='text-7xl text-white font-bold'>โปรโมชั่นส่งฟรี </p>
-        <br/>
-        <p class='text-6xl  text-sky-500 font-bold text-shadow-sm '>วันนี้ - 20 มิ.ย 68</p>
+      altText: "20% off",
+      html: `
+      <div class='w-full px-4 sm:px-10 text-right flex flex-col gap-1 sm:gap-3'>
+        <p class='text-2xl sm:text-4xl md:text-5xl lg:text-7xl text-white font-bold leading-tight'>โปรโมชั่นส่งฟรี </p>
+        <p class='text-xl sm:text-3xl md:text-5xl lg:text-6xl text-sky-500 font-bold text-shadow-sm leading-none'>วันนี้ - 20 มิ.ย 68</p>
       </div>
       `,
     },
     {
       id: 3,
       imageUrl: "/corusel/sky.jpg",
-      altText:"20% off",
-      html:`
-      <div class='w-full px-10'>
-        <p class='text-7xl text-white font-bold'>สมัครตอนนี้ ฟรี 1 รูป </p>
-        <br/>
-          <a href='/signup'><button class='w-30 h-12 my-auto bg-blue-500 hover:bg-blue-600 text-white content-center font-bold'>สมัครเลย</button></a>
+      altText: "20% off",
+      html: `
+      <div class='w-full px-4 sm:px-10 flex flex-col gap-1 sm:gap-3'>
+        <p class='text-2xl sm:text-4xl md:text-5xl lg:text-7xl text-white font-bold leading-tight'>สมัครตอนนี้ ฟรี 1 รูป </p>
+        <a href='/signup'><button class='w-20 h-8 sm:w-30 sm:h-12 bg-blue-500 hover:bg-blue-600 text-white font-bold text-xs sm:text-base rounded shadow transition-colors'>สมัครเลย</button></a>
       </div>
       `,
     },
-  
   ];
 
   function startAutoplay() {
@@ -67,7 +57,6 @@
   }
 
   onMount(async () => {
-
     if (promotions.length > 0) {
       startAutoplay();
     }
@@ -77,44 +66,24 @@
     stopAutoplay();
   });
 
-  async function get_carousel (){
-    try {
-      const response = await fetch("https://6749d22a868020296632bdc7.mockapi.io/carousel-img");
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      const carouselData = await response.json();
-      promotions = carouselData.length > 0 ? carouselData : promotions;
-      currentIndex = 0;
-      startAutoplay();
-    } catch (error) {
-      console.error("Failed to fetch carousel images:", error);
-
-      currentIndex = 0;
-      startAutoplay();
-    }
-  }
-
   function goToSlide(index) {
     currentIndex = index;
     startAutoplay();
   }
 </script>
 
-<div class="container ">
   <div
     class="relative w-full shadow-md rounded-md h-[200px] sm:h-[300px] md:h-[400px] overflow-hidden"
     role="region"
     aria-roledescription="carousel"
     aria-label="Promotional content carousel"
   >
-    
     <div class="embla__container">
       {#each promotions as promotion, i (promotion.id)}
         <div
           class="absolute inset-0 transition-opacity duration-700 ease-in-out"
           style:opacity={i === currentIndex ? 1 : 0}
-          style:pointer-events={i === currentIndex ? 'auto' : 'none'}
+          style:pointer-events={i === currentIndex ? "auto" : "none"}
           aria-hidden={i !== currentIndex}
           role="group"
           aria-roledescription="slide"
@@ -124,7 +93,7 @@
             src={promotion.imageUrl}
             alt={promotion.altText}
             class="w-full h-full object-cover"
-            draggable="false" 
+            draggable="false"
           />
           <div class="absolute top-1/2 transform w-full -translate-y-1/2 z-10">
             {@html promotion.html}
@@ -132,11 +101,10 @@
         </div>
       {/each}
     </div>
-    
 
-    
-    
-    <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+    <div
+      class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20"
+    >
       {#each promotions as promotion, i (promotion.id)}
         <button
           on:click={() => goToSlide(i)}
@@ -149,15 +117,9 @@
       {/each}
     </div>
   </div>
-</div>
 
 <style>
-  
-  
-  
-  
-  
   img {
-    display: block; 
+    display: block;
   }
 </style>
