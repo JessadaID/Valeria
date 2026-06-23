@@ -1,99 +1,112 @@
 <script>
-    import { createEventDispatcher } from "svelte";
+  import { createEventDispatcher } from "svelte";
+  import { formatNumber } from "$lib/formatNumber";
 
-    export let media;
+  export let media;
 
-    const dispatch = createEventDispatcher();
+  const dispatch = createEventDispatcher();
 
-    function convertSecondsToMinutes(seconds) {
-        if (typeof seconds !== "number" || seconds < 0) {
-            return "0:00";
-        }
-        const minutes = Math.floor(seconds / 60);
-        const remainingSeconds = seconds % 60;
-        return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+  function convertSecondsToMinutes(seconds) {
+    if (typeof seconds !== "number" || seconds < 0) {
+      return "0:00";
     }
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+  }
 
-    function handleMediaLoad() {
-        dispatch("load");
-    }
+  function handleMediaLoad() {
+    dispatch("load");
+  }
 </script>
 
-<div class="masonry-item mb-5">
+<div class="masonry-item">
+  <div class="relative overflow-hidden cursor-pointer group">
     <div
-        class="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-gray-200 hover:shadow-lg transition-all duration-300"
+      class="relative overflow-hidden bg-gray-50 rounded-lg"
+      style="aspect-ratio: {media.width || 4} / {media.height || 3};"
     >
-        <div class="relative overflow-hidden">
-            {#if media.type === "video"}
-                <img
-                    src={media.thumbnailUrl}
-                    alt={media.tag || "วิดีโอ"}
-                    class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                    on:load={handleMediaLoad}
-                    loading="lazy"
-                />
-                <div
-                    class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center opacity-100 group-hover:opacity-100"
-                >
-                    <svg
-                        class="w-12 h-12 text-white"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                        ><path
-                            fill-rule="evenodd"
-                            d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4.025a1 1 0 001.555.832l3-2.004a1 1 0 000-1.664l-3-2.004z"
-                            clip-rule="evenodd"
-                        /></svg
-                    >
-                </div>
-                <div
-                    class="absolute bottom-2 right-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded-md"
-                >
-                    {convertSecondsToMinutes(media.duration)}
-                </div>
-            {:else}
-                <div class="relative">
-                    <img
-                        src={media.thumbnailUrl || media.previewUrl}
-                        alt={media.tag || "รูปภาพ"}
-                        class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                        on:load={handleMediaLoad}
-                        loading="lazy"
-                    />
-                    <div
-                        class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 pointer-events-none"
-                    ></div>
-                    <a
-                        href={media.fullUrl}
-                        download={`pixabay-${media.pixabayId}-${media.tag.split(",")[0].trim()}.${media.fullUrl.split(".").pop()}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 backdrop-blur-sm text-gray-700 rounded-full flex items-center justify-center hover:bg-white hover:text-blue-600 transition-colors shadow-lg opacity-0 group-hover:opacity-100 pointer-events-auto"
-                        aria-label="ดาวน์โหลดรูปภาพ"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                            />
-                        </svg>
-                    </a>
-                </div>
-            {/if}
+      <img
+        src={media.thumbnailUrl || media.previewUrl}
+        alt={media.tag || (media.type === "film" ? "วิดีโอ" : "รูปภาพ")}
+        class="w-full h-full object-cover group-hover:scale-[1.04] group-hover:brightness-[0.72] transition-all duration-500 ease-out will-change-transform"
+        on:load={handleMediaLoad}
+        loading="lazy"
+      />
+
+      {#if media.type === "film" || media.type === "video"}
+        <div
+          class="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded z-10 pointer-events-none"
+        >
+          {convertSecondsToMinutes(media.duration)}
         </div>
-        <div class="p-4">
-            <h3 class="text-md font-medium text-gray-800 truncate capitalize">
-                {media.tag.split(",")[0].trim() ||
-                    (media.type === "video" ? "วิดีโอ" : "รูปภาพ")}
-            </h3>
-            <p class="text-xs text-gray-500 mt-1">ID: {media.pixabayId}</p>
+      {/if}
+
+      <div
+        class="absolute inset-0 flex flex-col justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out pointer-events-none group-hover:pointer-events-auto z-10"
+      >
+        <div class="flex items-center justify-between">
+          <span
+            class="text-[10px] font-semibold tracking-[0.08em] uppercase text-white bg-white/20 backdrop-blur-md border border-white/25 px-2 py-0.5 rounded-full"
+            >{media.type === "film" || media.type === "video"
+              ? "video"
+              : "photo"}</span
+          >
+          <span
+            class="text-[10px] font-medium text-white/75 tracking-[0.04em] bg-black/25 backdrop-blur px-2 py-0.5 rounded-full"
+            >{media.width} × {media.height}</span
+          >
         </div>
+
+        <div class="flex items-center justify-center gap-2.5">
+          <a
+            href={media.fullUrl}
+            download={`pixabay-${media.pixabayId}-${media.tag.split(",")[0].trim()}.${media.fullUrl.split(".").pop()}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-11 h-11 bg-white/15 backdrop-blur-md border border-white/30 text-white flex items-center justify-center cursor-pointer rounded-full hover:bg-white/30 hover:scale-110 transition-all duration-200"
+            aria-label="Download"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Persistent Download Button (Mobile/Tablet only) -->
+      <a
+        href={media.fullUrl}
+        download={`pixabay-${media.pixabayId}-${media.tag.split(",")[0].trim()}.${media.fullUrl.split(".").pop()}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="md:hidden absolute bottom-2 right-2 w-9 h-9 bg-black/60 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:bg-black/80 transition-colors z-20"
+        aria-label="Download"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+          />
+        </svg>
+      </a>
     </div>
+  </div>
 </div>
